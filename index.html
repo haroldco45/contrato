@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tinterillo Pro - Reglamento de Socios | Vibras Positivas HM</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @media print {
+            .no-print { display: none; }
+            body { background: white; }
+            .print-area { border: none; box-shadow: none; width: 100%; }
+        }
+    </style>
+</head>
+<body class="bg-gray-100 font-sans p-4">
+
+    <!-- Encabezado de la App -->
+    <div class="max-w-4xl mx-auto bg-white shadow-lg rounded-lg overflow-hidden mb-8 no-print">
+        <div class="bg-blue-900 text-white p-6">
+            <h1 class="text-2xl font-bold uppercase tracking-wide text-center">Tinterillo Pro</h1>
+            <p class="text-center text-sm">Gestión Documental Legal Colombiana</p>
+        </div>
+        
+        <div class="p-6">
+            <h2 class="text-lg font-bold mb-4">Ingreso de Datos Generales</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <input type="text" id="nombreRestaurante" placeholder="Nombre del Restaurante" class="border p-2 rounded">
+                <input type="text" id="ciudad" value="Caucasia, Antioquia" class="border p-2 rounded">
+                <input type="number" id="numSocios" placeholder="Número de Socios (Ej: 13)" class="border p-2 rounded">
+                <input type="text" id="gerente" placeholder="Nombre del Gerente/Administrador" class="border p-2 rounded">
+            </div>
+            <button onclick="generarDocumento()" class="mt-4 bg-green-600 text-white px-6 py-2 rounded hover:bg-green-700 font-bold w-full">
+                Generar Documento Legal
+            </button>
+        </div>
+    </div>
+
+    <!-- Área de Impresión / Documento -->
+    <div id="documentoLegal" class="max-w-4xl mx-auto bg-white p-10 shadow-2xl hidden print-area border-t-8 border-blue-900">
+        <div class="text-center mb-8">
+            <h2 class="text-xl font-bold uppercase underline">Reglamento Interno de Socios y Funcionamiento Operativo</h2>
+            <p class="font-bold uppercase" id="displayRestaurante"></p>
+            <p class="text-sm">Vigencia: Mayo 2026 | <span id="displayCiudad"></span></p>
+        </div>
+
+        <div class="text-justify space-y-4 text-sm leading-relaxed">
+            <p><strong>PRIMERA. OBJETO:</strong> El presente reglamento tiene como fin regular la conducta, derechos y deberes de los socios del restaurante, garantizando la sostenibilidad financiera y el orden operativo.</p>
+            
+            <p><strong>SEGUNDA. RÉGIMEN DE CONSUMOS Y DESCUENTOS:</strong> Queda terminantemente prohibido el consumo de inventario sin registro previo. Los socios tendrán un descuento máximo del 15% en sus consumos personales, el cual no es transferible a terceros. Todo consumo debe ser cancelado al finalizar el turno o cargado a su cuenta de utilidades previa autorización escrita.</p>
+            
+            <p><strong>TERCERA. HORARIOS Y CIERRES:</strong> La operación del establecimiento finaliza a las [Hora Sugerida]. El cierre de caja y arqueo es responsabilidad del Gerente. Ningún socio, por su calidad de tal, podrá exigir la extensión del horario de servicio para fines personales o sociales.</p>
+            
+            <p><strong>CUARTA. TOMA DE DECISIONES:</strong> Dado que la sociedad consta de <span id="displayNumSocios"></span> socios, las decisiones ordinarias se tomarán por mayoría simple (mitad más uno). Decisiones extraordinarias requerirán el 70% de la votación.</p>
+            
+            <p><strong>QUINTA. REPRESENTACIÓN LEGAL:</strong> El señor(a) <span id="displayGerente"></span> actuará como voz oficial ante proveedores y autoridades. Ningún otro socio podrá comprometer el crédito del restaurante sin autorización de la junta.</p>
+
+            <div class="border-t-2 border-black mt-12 pt-4">
+                <p class="font-bold">FIRMAS DE CONFORMIDAD:</p>
+                <div class="grid grid-cols-2 gap-8 mt-10">
+                    <div class="border-t border-black pt-2 text-center text-xs">REPRESENTANTE DE LA JUNTA</div>
+                    <div class="border-t border-black pt-2 text-center text-xs">SECRETARIO / TESTIGO</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer Vibras Positivas HM -->
+        <footer class="mt-10 pt-4 border-t border-gray-300 text-[10px] text-gray-500 text-center">
+            <p>App desarrollada por <strong>Vibras Positivas HM</strong> | Derechos de Autor &copy; 2026</p>
+            <p>Desarrollador: Harold Augusto Marín Machado - Caucasia, Colombia</p>
+            <p id="geolocalizacion" class="italic"></p>
+        </footer>
+    </div>
+
+    <div class="max-w-4xl mx-auto mt-4 flex justify-end gap-2 no-print">
+        <button onclick="window.print()" class="bg-blue-600 text-white px-4 py-2 rounded font-bold">Imprimir / Guardar PDF</button>
+    </div>
+
+    <script>
+        function generarDocumento() {
+            document.getElementById('displayRestaurante').innerText = document.getElementById('nombreRestaurante').value;
+            document.getElementById('displayCiudad').innerText = document.getElementById('ciudad').value;
+            document.getElementById('displayNumSocios').innerText = document.getElementById('numSocios').value;
+            document.getElementById('displayGerente').innerText = document.getElementById('gerente').value;
+            
+            document.getElementById('documentoLegal').classList.remove('hidden');
+            obtenerUbicacion();
+        }
+
+        function obtenerUbicacion() {
+            if (navigator.geolocation) {
+                navigator.geolocation.getCurrentPosition(function(position) {
+                    document.getElementById('geolocalizacion').innerText = 
+                        "Ubicación de registro: Lat: " + position.coords.latitude + " Lon: " + position.coords.longitude;
+                });
+            }
+        }
+    </script>
+</body>
+</html>
